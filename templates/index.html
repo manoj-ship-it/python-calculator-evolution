@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Python Calculator</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="calculator-container">
+        <h1 class="calculator-title">My Calculator</h1>
+        
+        <!-- Mode Selector -->
+        <div class="mode-selector">
+            <button class="mode-btn active" data-mode="basic">Basic</button>
+            <button class="mode-btn" data-mode="scientific">Scientific</button>
+            <button class="mode-btn" data-mode="programmer">Programmer</button>
+            <button class="mode-btn" data-mode="unit_converter">Units</button>
+        </div>
+        
+        <div class="calculator">
+            <!-- Display and Memory Indicator -->
+            <div class="display-container">
+                <div class="memory-indicator" id="memoryIndicator">M: 0</div>
+                <div class="display">
+                    <input type="text" id="display" readonly>
+                </div>
+            </div>
+            <div class="buttons">
+                <!-- First row -->
+                <button class="btn clear" onclick="clearDisplay()">C</button>
+                <button class="btn clear" onclick="clearEntry()">CE</button>
+                <button class="btn operator" onclick="deleteLast()">⌫</button>
+                <button class="btn operator" onclick="appendToDisplay('/')">/</button>
+                
+                <!-- Second row -->
+                <button class="btn number" onclick="appendToDisplay('7')">7</button>
+                <button class="btn number" onclick="appendToDisplay('8')">8</button>
+                <button class="btn number" onclick="appendToDisplay('9')">9</button>
+                <button class="btn operator" onclick="appendToDisplay('*')">×</button>
+                
+                <!-- Third row -->
+                <button class="btn number" onclick="appendToDisplay('4')">4</button>
+                <button class="btn number" onclick="appendToDisplay('5')">5</button>
+                <button class="btn number" onclick="appendToDisplay('6')">6</button>
+                <button class="btn operator" onclick="appendToDisplay('-')">-</button>
+                
+                <!-- Fourth row -->
+                <button class="btn number" onclick="appendToDisplay('1')">1</button>
+                <button class="btn number" onclick="appendToDisplay('2')">2</button>
+                <button class="btn number" onclick="appendToDisplay('3')">3</button>
+                <button class="btn operator" onclick="appendToDisplay('+')">+</button>
+                
+                <!-- Fifth row -->
+                <button class="btn number" onclick="appendToDisplay('0')">0</button>
+                <button class="btn number" onclick="appendToDisplay('.')">.</button>
+                <button class="btn operator" onclick="appendToDisplay('(')">(</button>
+                <button class="btn operator" onclick="appendToDisplay(')')">)</button>
+                
+                <!-- Sixth row - Scientific functions -->
+                <button class="btn scientific" onclick="appendToDisplay('sin(')">sin</button>
+                <button class="btn scientific" onclick="appendToDisplay('cos(')">cos</button>
+                <button class="btn scientific" onclick="appendToDisplay('tan(')">tan</button>
+                <button class="btn scientific" onclick="appendToDisplay('sqrt(')">√</button>
+                
+                <!-- Seventh row -->
+                <button class="btn scientific" onclick="appendToDisplay('log(')">log</button>
+                <button class="btn scientific" onclick="appendToDisplay('ln(')">ln</button>
+                <button class="btn scientific" onclick="appendToDisplay('π')">π</button>
+                <button class="btn scientific" onclick="appendToDisplay('e')">e</button>
+                
+                <!-- Memory Functions Row -->
+                <button class="btn memory" onclick="memoryOperation('clear')">MC</button>
+                <button class="btn memory" onclick="memoryOperation('recall')">MR</button>
+                <button class="btn memory" onclick="memoryOperation('add')">M+</button>
+                <button class="btn memory" onclick="memoryOperation('subtract')">M-</button>
+                
+                <!-- Equals button -->
+                <button class="btn equals" onclick="calculate()">=</button>
+            </div>
+            
+            <!-- History Panel -->
+            <div class="history-panel" id="historyPanel">
+                <div class="history-header">
+                    <h3>History</h3>
+                    <button class="btn-small" onclick="toggleHistory()">Hide</button>
+                    <button class="btn-small" onclick="clearHistory()">Clear</button>
+                </div>
+                <div class="history-list" id="historyList"></div>
+            </div>
+            
+            <!-- Unit Converter Panel -->
+            <div class="unit-converter" id="unitConverter" style="display: none;">
+                <h3>Unit Converter</h3>
+                <div class="converter-row">
+                    <select id="unitCategory">
+                        <option value="length">Length</option>
+                        <option value="weight">Weight</option>
+                        <option value="temperature">Temperature</option>
+                    </select>
+                </div>
+                <div class="converter-row">
+                    <input type="number" id="fromValue" placeholder="Enter value">
+                    <select id="fromUnit"></select>
+                </div>
+                <div class="converter-row">
+                    <input type="number" id="toValue" readonly>
+                    <select id="toUnit"></select>
+                </div>
+                <button class="btn convert-btn" onclick="convertUnits()">Convert</button>
+            </div>
+        </div>
+        
+        <!-- History Toggle Button -->
+        <button class="history-toggle" onclick="toggleHistory()">📊 History</button>
+    </div>
+    
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
